@@ -1,0 +1,52 @@
+% Original document template source: LaTeX2e template for FEUP's Project FE-UP
+% Original document template author: jlopes@fe.up.pt
+
+% Template worked and adapted
+% 00latex_tricks.tex contains additional information
+% Useful: https://www.latex4technics.com/codesearch/
+
+\documentclass[11pt,a4paper]{report}
+
+\includeonly{%
+    Page_Sources/Cover.tex,
+    Page_Sources/Lists.tex,
+    Page_Sources/Acronyms.tex,
+    Page_Sources/Glossary.tex,
+    Page_Sources/Changelog.tex,
+    Page_Sources/Document.tex,
+    Page_Sources/FAQ.tex,
+    Page_Sources/Appendix.tex,
+    Page_Sources/Conclusion.tex,
+    Page_Sources/TakeYourNotes.tex,
+%    Page_Sources/Examples.tex,
+} % Comment to not compile those files
+
+\input{Settings/Macros.tex}
+\input{Settings/Packages.tex}
+\input{Settings/Packages_Settings.tex}
+
+%% Document start ----------------------------------------------------------------
+\begin{document}
+    %\pagenumbering{roman}\setcounter{page}{1} % Set if you want pages with roman numerals
+
+    \input{Page_Sources/Cover.tex}
+    \input{Page_Sources/Lists.tex}
+    \input{Page_Sources/Acronyms.tex}
+    \input{Page_Sources/Glossary.tex}
+
+    \input{Page_Sources/Changelog.tex}
+
+    %% Chapter start (file or text)
+    \input{Page_Sources/Document.tex}
+
+    %% Chapter: Split1 - If document requires file splitting -----------------------
+    \include{Page_Sources/Document_Split1.tex}
+
+    %% Chapter: Split2 - If document requires file splitting -----------------------
+    \include{Page_Sources/Document_Split2.tex}
+
+    \input{Page_Sources/FAQ.tex}
+    \input{Page_Sources/Conclusion.tex}
+    \input{Page_Sources/Appendix.tex}
+    \input{Page_Sources/TakeYourNotes.tex}
+\end{document}

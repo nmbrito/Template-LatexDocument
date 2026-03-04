@@ -1,0 +1,724 @@
+% Package {graphicx}
+    \graphicspath{{./Assets}}
+
+% Package {babel}
+    \selectlanguage{portuguese}
+
+% Package {multicol}
+    \setlength{\columnsep}{1mm}
+
+% Package {caption}
+    \setlength{\belowcaptionskip}{-35pt}
+
+% Package {color}
+    \definecolor{engineering}{rgb}{0.549,0.176,0.098}
+    \definecolor{cloudwhite}{cmyk}{0,0,0,0.025}
+    \definecolor{deepblue}{rgb}{0,0,0.5}
+    \definecolor{deepred}{rgb}{0.6,0,0}
+    \definecolor{deepgreen}{rgb}{0,0.5,0}
+    % Using in Forest Tree Style 1
+        \definecolor{folderbg}{RGB}{124,166,198}
+        \definecolor{folderborder}{RGB}{110,144,169}
+    % Using in Forest Tree Style 2
+        \definecolor{fblue}{RGB}{92,144,192}
+        \definecolor{fgreen}{RGB}{34,162,70}
+
+% Package {geometry}
+    \setlength{\parindent}{0em}
+    \setlength{\parskip}{1ex}
+
+% Package {forest}
+    % Directory Tree Style 1
+        \def\Size{4pt}
+        \tikzset{
+            folder/.pic={
+                \filldraw[draw=folderborder,top color=folderbg!50,bottom color=folderbg]
+                    (-1.05*\Size,0.2\Size+5pt) rectangle ++(.75*\Size,-0.2\Size-5pt);  
+                \filldraw[draw=folderborder,top color=folderbg!50,bottom color=folderbg]
+                    (-1.15*\Size,-\Size) rectangle (1.15*\Size,\Size);
+            }
+        }
+    % Directory Tree Style 2
+        \newcommand\myfolder[2][fblue]{%
+        \begin{tikzpicture}[overlay]
+            \begin{scope}[xshift=20pt]
+                \filldraw[rounded corners=1pt,fill=#1,draw=white,double=black]
+                    (-23pt,10pt) -- ++(3pt,5pt) -- ++(18pt,0pt) -- ++(40:3pt) -- ++(9pt,0pt) -- ++(-40:3pt)
+                    -- (20pt,15pt) -- (23pt,10pt) -- cycle;
+                \filldraw[rounded corners,draw=white,double=black,top color=#1,bottom color=#1!30]
+                    (-22pt,-12pt) -- ++(44pt,0pt) -- (25pt,12pt) coordinate (topr) -- ++(-50pt,0pt) coordinate (topl) -- cycle;
+            \end{scope}  
+        \end{tikzpicture}%
+        \makebox[35pt]{\raisebox{-3pt}{{\ttfamily/#2}}}%
+        }
+
+% Package {lstlisting}
+    % Create caption box for code
+    \DeclareCaptionFont{white}{\color{white}}
+    \DeclareCaptionFormat{listing}{\colorbox{Black}{\parbox{\textwidth}{#3}}}
+    \captionsetup[lstlisting]{format=listing,labelfont=white,textfont=white}
+
+    % Additional Unused Syntax
+        %morekeywords={}
+        %rulesepcolor=\color{lightgray},    % For shadow frame
+        %framexleftmargin=15pt,             % Include line-number inside frame
+        %float=htb,                         % Float box
+        %captionpos=b,                      % Sets caption-position to bottom
+
+    % General lst settings
+        \lstset{
+            literate= 
+                {á}{{\'a}}1
+                {à}{{\`a}}1
+                {ã}{{\~a}}1
+                {é}{{\'e}}1
+                {ê}{{\^e}}1
+                {í}{{\'i}}1
+                {ó}{{\'o}}1
+                {õ}{{\~o}}1
+                {ô}{{\^o}}1
+                {ú}{{\'u}}1
+                {ç}{{\c{c}}}1,
+        }
+
+    % YAML Syntax Style
+        \lstdefinestyle{yaml-code}
+        {
+            % Keywords
+            keywords={true,false,null,y,n},
+            % Styles
+            basicstyle=\color{black}\scriptsize\ttfamily\bfseries,
+            keywordstyle=\color{darkgray}\bfseries,
+            stringstyle=\color{blue}\mdseries\ttfamily,
+            numberstyle=\scriptsize\texttt,
+            commentstyle=\color{purple}\ttfamily,
+            backgroundcolor=\color{cloudwhite},
+            % Line-numbers
+            numbers=left,                                                       % Line-numbers position
+            numbersep=8pt,                                                      % Default = 8 ; Adjust line-numbers position
+            % Breaks
+            breakatwhitespace=false,                                            % Automatic line breaking at whitespace
+            breaklines=true,                                                    % Automatic line breaking
+            postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},          % Post break style
+            % Box Frame
+            rulecolor=\color{black},                                            % Frame border color
+            frame=single,                                                       % = single -> Box ; = tb -> Top and Bottom ; shadow -> Cast a shadow
+            frameround=fttf,                                                    % True/False -> [Top Right] [Bottom Right] [Bottom Left] [Top Left]
+            xleftmargin=4.1pt,                                                  % Adjust frame
+            xrightmargin=-1.9pt,                                                % Adjust frame
+            % Show as underscore
+            showspaces=false,
+            showstringspaces=false,
+            showtabs=false,
+            % Other
+            comment=[l]{\#},
+            morecomment=[s]{/*}{*/},
+            moredelim=[l][\color{orange}]{\&},
+            moredelim=[l][\color{magenta}]{*},
+            moredelim=**[il][\color{red}\mdseries{:}\color{blue}\mdseries]{:},  % Switch to value style at :
+            morestring=[b]',
+            morestring=[b]",
+            sensitive=false,
+            literate = {---}{{\ProcessThreeDashes}}3
+                       {>}{{\textcolor{red}\textgreater}}1     
+                       {|}{{\textcolor{red}\textbar}}1 
+                       {\ -\ }{{\mdseries\ -\ }}3,
+        }
+    % Docker Syntax Style
+        \lstdefinestyle{dockerfile}
+        {
+            keywords={FROM, RUN, COPY, ADD, ENTRYPOINT, CMD, 
+                ENV, ARG, WORKDIR, EXPOSE, LABEL, USER, VOLUME,
+                STOPSIGNAL, ONBUILD, MAINTAINER, HEALTHCHECK},
+            % Styles
+            basicstyle=\scriptsize\ttfamily,
+            keywordstyle=\color{blue}\bfseries,
+            stringstyle=\color{red}\ttfamily,
+            numberstyle=\scriptsize\texttt,
+            commentstyle=\color{purple}\ttfamily,
+            identifierstyle=\color{black},
+            backgroundcolor=\color{cloudwhite},
+            % Line-numbers
+            numbers=left,                                               % Line-numbers position
+            numbersep=8pt,                                              % Default = 8 ; Adjust line-numbers position
+            % Box Frame
+            rulecolor=\color{black},                                    % Frame border color
+            frame=single,                                               % = single -> Box ; = tb -> Top and Bottom ; shadow -> Cast a shadow
+            frameround=fttf,                                            % True/False -> [Top Right] [Bottom Right] [Bottom Left] [Top Left]
+            xleftmargin=4.1pt,                                          % Adjust frame
+            xrightmargin=-1.9pt,                                        % Adjust frame
+            % Breaks
+            breakatwhitespace=false,                                    % Automatic line breaking at whitespace
+            breaklines=true,                                            % Automatic line breaking
+            postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},  % Post break style
+            % Show as underscore
+            showspaces=false,
+            showstringspaces=false,
+            showtabs=false,
+            % Other
+            comment=[l]{\#},
+            morestring=[b]',
+            morestring=[b]",
+            sensitive=false,
+        }
+        \lstdefinestyle{docker-compose}
+        {
+            keywords={image, environment, ports,
+                container_name, ports, volumes, links},
+            % Styles
+            basicstyle=\scriptsize\ttfamily,
+            keywordstyle=\color{blue}\bfseries,
+            stringstyle=\color{red}\ttfamily,
+            numberstyle=\scriptsize\texttt,
+            commentstyle=\color{purple}\ttfamily,
+            identifierstyle=\color{black},
+            backgroundcolor=\color{cloudwhite},
+            % Line-numbers
+            numbers=left,                                               % Line-numbers position
+            numbersep=8pt,                                              % Default = 8 ; Adjust line-numbers position
+            % Box Frame
+            rulecolor=\color{black},                                    % Frame border color
+            frame=single,                                               % = single -> Box ; = tb -> Top and Bottom ; shadow -> Cast a shadow
+            frameround=fttf,                                            % True/False -> [Top Right] [Bottom Right] [Bottom Left] [Top Left]
+            xleftmargin=4.1pt,                                          % Adjust frame
+            xrightmargin=-1.9pt,                                        % Adjust frame
+            % Breaks
+            breakatwhitespace=false,                                    % Automatic line breaking at whitespace
+            breaklines=true,                                            % Automatic line breaking
+            postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},  % Post break style
+            % Other
+            comment=[l]{\#},
+            morestring=[b]',
+            morestring=[b]",
+            sensitive=false,
+        }
+        \lstdefinestyle{docker-compose-2}
+        {
+            keywords={version, volumes, services},
+            keywords=[2]{image, environment, ports,
+                container_name, ports, links, build},
+            %
+            basicstyle=\scriptsize\ttfamily,
+            keywordstyle=\color{blue}\bfseries,
+            keywordstyle=[2]\color{olive}\bfseries,
+            stringstyle=\color{red}\ttfamily,
+            numberstyle=\scriptsize\texttt,
+            commentstyle=\color{purple}\ttfamily,
+            identifierstyle=\color{black},
+            backgroundcolor=\color{cloudwhite},
+            % Line-numbers
+            numbers=left,                                               % Line-numbers position
+            numbersep=8pt,                                              % Default = 8 ; Adjust line-numbers position
+            % Box Frame
+            rulecolor=\color{black},                                    % Frame border color
+            frame=single,                                               % = single -> Box ; = tb -> Top and Bottom ; shadow -> Cast a shadow
+            frameround=fttf,                                            % True/False -> [Top Right] [Bottom Right] [Bottom Left] [Top Left]
+            xleftmargin=4.1pt,                                          % Adjust frame
+            xrightmargin=-1.9pt,                                        % Adjust frame
+            % Breaks
+            breakatwhitespace=false,                                    % Automatic line breaking at whitespace
+            breaklines=true,                                            % Automatic line breaking
+            postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},  % Post break style
+            % Other
+            comment=[l]{\#},
+            morestring=[b]',
+            morestring=[b]",
+            sensitive=false,
+        }
+    % Terminal Syntax Style
+        \lstdefinestyle{terminal-shell}
+        {
+            language=sh,
+            morekeywords={openssl, printf, cat, tee,
+                systemctl, adduser, usermod},
+            % Styles
+            basicstyle=\scriptsize\ttfamily,
+            keywordstyle=\bfseries\color{deepblue},
+            stringstyle=\color{deepgreen},
+            numberstyle=\scriptsize\texttt,
+            commentstyle=\color{teal}\ttfamily,
+            backgroundcolor=\color{cloudwhite},
+            % Line-numbers
+            numbers=left,                                               % Line-numbers position
+            numbersep=8pt,                                              % Default = 8 ; Adjust line-numbers position
+            % Box Frame
+            rulecolor=\color{black},                                    % Frame border color
+            frame=single,                                               % = single -> Box ; = tb -> Top and Bottom ; shadow -> Cast a shadow
+            frameround=fttf,                                            % True/False -> [Top Right] [Bottom Right] [Bottom Left] [Top Left]
+            xleftmargin=4.1pt,                                          % Adjust frame
+            xrightmargin=-1.9pt,                                        % Adjust frame
+            % Breaks
+            breakatwhitespace=false,                                    % Automatic line breaking at whitespace
+            breaklines=true,                                            % Automatic line breaking
+            postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},  % Post break style
+            % Show as underscore
+            showspaces=false,                                           % Show spaces as underscores
+            showstringspaces=false,                                     % Show string spaces as underscores
+            showtabs=false,                                             % Show tabs as underscores
+            % Other
+            stepnumber=1,                                               % Step between two line-numbers. If it's 1 each line will be numbered
+            tabsize=4,                                                  % Default = 2
+            keepspaces=true,                                            % Keeps spaces in text, keep indentation of code (possibly needs columns=flexible)
+            aboveskip=8mm,
+            belowskip=4mm,
+            escapeinside={\%*}{*)},                                     % if you want to add a comment within your code
+        }
+        \lstdefinestyle{terminal-shell-example}
+        {
+            language=sh,
+            morekeywords={openssl, printf, cat, tee,
+                systemctl, adduser, usermod},
+            morekeywords=[2]{ALTERAR_NOME_DA_APP, ALTERAR_NOME_DO_SERVIDOR},
+            % Styles
+            basicstyle=\scriptsize\ttfamily,
+            keywordstyle=\bfseries\color{deepblue},
+            keywordstyle=[2]\color{olive}\bfseries,
+            stringstyle=\color{deepgreen},
+            numberstyle=\scriptsize\texttt,
+            commentstyle=\color{teal}\ttfamily,
+            backgroundcolor=\color{cloudwhite},
+            % Line-numbers
+            numbers=left,                                               % Line-numbers position
+            numbersep=8pt,                                              % Default = 8 ; Adjust line-numbers position
+            % Box Frame
+            rulecolor=\color{black},                                    % Frame border color
+            frame=single,                                               % = single -> Box ; = tb -> Top and Bottom ; shadow -> Cast a shadow
+            frameround=fttf,                                            % True/False -> [Top Right] [Bottom Right] [Bottom Left] [Top Left]
+            xleftmargin=4.1pt,                                          % Adjust frame
+            xrightmargin=-1.9pt,                                        % Adjust frame
+            % Breaks
+            breakatwhitespace=false,                                    % Automatic line breaking at whitespace
+            breaklines=true,                                            % Automatic line breaking
+            postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},  % Post break style
+            % Show as underscore
+            showspaces=false,                                           % Show spaces as underscores
+            showstringspaces=false,                                     % Show string spaces as underscores
+            showtabs=false,                                             % Show tabs as underscores
+            % Other
+            stepnumber=1,                                               % Step between two line-numbers. If it's 1 each line will be numbered
+            tabsize=4,                                                  % Default = 2
+            keepspaces=true,                                            % Keeps spaces in text, keep indentation of code (possibly needs columns=flexible)
+            %aboveskip=8mm,
+            %belowskip=4mm,
+            morecomment=*[s][ALTERAR_NOME_DO_SERVIDOR]{'}{'},
+            morecomment=*[s][ALTERAR_NOME_DO_SERVIDOR]{"}{"},
+            escapeinside={\%*}{*)},                                     % if you want to add a comment within your code
+        }
+    % .conf Syntax Style
+        \lstdefinestyle{.conf-file}
+        {
+            language=sh,
+            %
+            basicstyle=\scriptsize\ttfamily,
+            keywordstyle=\bfseries\color{deepblue},
+            stringstyle=\color{deepgreen},
+            numberstyle=\scriptsize\texttt,
+            commentstyle=\color{teal}\ttfamily,
+            backgroundcolor=\color{cloudwhite},                         
+            % Line-numbers
+            numbers=left,                                               % Line-numbers position
+            numbersep=8pt,                                              % Default = 8 ; Adjust line-numbers position
+            % Box Frame
+            rulecolor=\color{black},                                    % Frame border color
+            frame=single,                                               % = single -> Box ; = tb -> Top and Bottom ; shadow -> Cast a shadow
+            frameround=fttf,                                            % True/False -> [Top Right] [Bottom Right] [Bottom Left] [Top Left]
+            xleftmargin=4.1pt,                                          % Adjust frame
+            xrightmargin=-1.9pt,                                        % Adjust frame
+            % Breaks
+            breakatwhitespace=false,                                    % Automatic line breaking at whitespace
+            breaklines=true,                                            % Automatic line breaking
+            postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},  % Post break style
+            % Show as underscore
+            showspaces=false,                                           % Show spaces as underscores
+            showstringspaces=false,                                     % Show string spaces as underscores
+            showtabs=false,                                             % Show tabs as underscores
+            % Other
+            stepnumber=1,                                               % Step between two line-numbers. If it's 1 each line will be numbered
+            tabsize=4,                                                  % Default = 2
+            keepspaces=true,                                            % Keeps spaces in text, keep indentation of code (possibly needs columns=flexible)
+            escapeinside={\%*}{*)},                                     % Add comment within your code
+        }
+        \lstdefinestyle{.conf-file-example}
+        {
+            language=sh,
+            morekeywords=[2]{ALTERAR_NOME_DA_APP, ALTERAR_NOME_DO_SERVIDOR, ALTERAR_IP, ALTERAR_PORTA},
+            %
+            basicstyle=\scriptsize\ttfamily,
+            keywordstyle=\bfseries\color{deepblue},
+            keywordstyle=[2]\color{olive}\bfseries,
+            stringstyle=\color{deepgreen},
+            numberstyle=\scriptsize\texttt,
+            commentstyle=\color{teal}\ttfamily,
+            backgroundcolor=\color{cloudwhite},                         
+            % Line-numbers
+            numbers=left,                                               % Line-numbers position
+            numbersep=8pt,                                              % Default = 8 ; Adjust line-numbers position
+            % Box Frame
+            rulecolor=\color{black},                                    % Frame border color
+            frame=single,                                               % = single -> Box ; = tb -> Top and Bottom ; shadow -> Cast a shadow
+            frameround=fttf,                                            % True/False -> [Top Right] [Bottom Right] [Bottom Left] [Top Left]
+            xleftmargin=4.1pt,                                          % Adjust frame
+            xrightmargin=-1.9pt,                                        % Adjust frame
+            % Breaks
+            breakatwhitespace=false,                                    % Automatic line breaking at whitespace
+            breaklines=true,                                            % Automatic line breaking
+            postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},  % Post break style
+            % Show as underscore
+            showspaces=false,                                           % Show spaces as underscores
+            showstringspaces=false,                                     % Show string spaces as underscores
+            showtabs=false,                                             % Show tabs as underscores
+            % Other
+            stepnumber=1,                                               % Step between two line-numbers. If it's 1 each line will be numbered
+            tabsize=4,                                                  % Default = 2
+            keepspaces=true,                                            % Keeps spaces in text, keep indentation of code (possibly needs columns=flexible)
+            escapeinside={\%*}{*)},                                     % Add comment within your code
+        }
+    % Python Syntax Style
+        \lstdefinestyle{python-code}
+        {
+            language=python,
+            morekeywords={*,var,template,new},
+            % Styles
+            basicstyle=\footnotesize\ttfamily,
+            keywordstyle=\bfseries\color{deepblue},
+            stringstyle=\color{deepgreen},
+            numberstyle=\scriptsize\texttt,
+            % Line-Numbers
+            numbers=left,                                               % Line-numbers position
+            numbersep=8pt,                                              % Default = 8 ; Adjust line-numbers position
+            frame=single,                                               % Frame = single = Box ; Frame = tb = Top and Bottom
+            % Breaks
+            breakatwhitespace=false,                                    % Automatic line breaking at whitespace
+            breaklines=true,                                            % Automatic line breaking
+            postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},  % Post break style
+            % Show as underscore
+            showspaces=false,                                           % Show spaces as underscores
+            showstringspaces=false,                                     % Show string spaces as underscores
+            showtabs=false,                                             % Show tabs as underscores
+            % Other
+            stepnumber=1,                                               % Step between two line-numbers. If it's 1 each line will be numbered
+            tabsize=4,                                                  % Default = 2
+            keepspaces=true,                                            % Keeps spaces in text, keep indentation of code (possibly needs columns=flexible)
+            aboveskip=8mm
+            belowskip=4mm,
+            escapeinside={\%*}{*)},                                     % Add comment within your code
+        }
+
+% Package {tcolorbox}
+    % Callout Box Warning
+        \newtcolorbox{calloutWarning}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faExclamationTriangle\ },
+            after title={:\ },
+            coltitle=black,
+            colback=Yellow!10,
+            colframe=YellowOrange,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box Note
+        \newtcolorbox{calloutNote}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faPencil*\ },
+            after title={:\ },
+            coltitle=black,
+            colback=RoyalBlue!10,
+            colframe=Blue,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box Question
+        \newtcolorbox{calloutQuestion}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faQuestionCircle[regular]\ },
+            after title={:\ },
+            coltitle=black,
+            colback=Peach!10,
+            colframe=Orange,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box Failure
+        \newtcolorbox{calloutFailure}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faTimes\ },
+            after title={:\ },
+            coltitle=black,
+            colback=Red!10,
+            colframe=BrickRed,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box Success
+        \newtcolorbox{calloutSuccess}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faCheck\ },
+            after title={:\ },
+            coltitle=black,
+            colback=LimeGreen!10,
+            colframe=Green,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box Example
+        \newtcolorbox{calloutExample}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faListUl\ },
+            after title={:\ },
+            coltitle=black,
+            colback=Purple!10,
+            colframe=Thistle,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box Bug
+        \newtcolorbox{calloutBug}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faBug\ },
+            after title={:\ },
+            coltitle=black,
+            colback=WildStrawberry!10,
+            colframe=BrickRed,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box Quote
+        \newtcolorbox{calloutQuote}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faQuoteRight\ },
+            after title={:\ },
+            coltitle=black,
+            colback=Gray!10,
+            colframe=Black,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box Info
+        \newtcolorbox{calloutInfo}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faInfoCircle\ },
+            after title={:\ },
+            coltitle=black,
+            colback=SkyBlue!10,
+            colframe=Cyan,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box TODO
+        \newtcolorbox{calloutTODO}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faCalendarCheck[regular]\ },
+            after title={:\ },
+            coltitle=black,
+            colback=Cerulean!10,
+            colframe=Blue,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box Hint
+        \newtcolorbox{calloutHINT}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faThumbsUp[regular]\ },
+            after title={:\ },
+            coltitle=black,
+            colback=Emerald!10,
+            colframe=PineGreen,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+    % Callout Box Error
+        \newtcolorbox{calloutERROR}[2][]
+        {
+            breakable,
+            sharp corners,
+            skin=enhancedmiddle jigsaw,
+            parbox=false,
+            boxrule=0mm,
+            leftrule=2mm,
+            boxsep=0mm,
+            arc=0mm,
+            outer arc=0mm,
+            attach title to upper,
+            before title={\faHandPaper[regular]\ },
+            after title={:\ },
+            coltitle=black,
+            colback=Bittersweet!10,
+            colframe=BrickRed,
+            title={#2},
+            fonttitle=\bfseries,
+            #1
+        }
+
+% Package {fancyhdr}
+    \fancyhf{}                                          % {fancyhdr} clear off all default fancyhdr headers and footers
+    \lfoot{\small{\emph{\projtitle, \projsubtitle}}}    % {fancyhdr}
+    \rfoot{\small{\thepage\ / \pageref{LastPage}}}      % {fancyhdr}
+    \pagestyle{fancy}                                   % {fancyhdr} apply the fancy header style
+    \renewcommand{\headrulewidth}{0.0pt}                % {fancyhdr} no head rule
+    \renewcommand{\footrulewidth}{0.4pt}                % {fancyhdr}
+    \hypersetup{                                        % {hyperref}
+        plainpages=false,
+        pdfpagelayout=SinglePage,
+        bookmarksopen=false,
+        bookmarksnumbered=true,
+        breaklinks=true,
+        linktocpage,
+        colorlinks=true,
+        linkcolor=engineering,
+        urlcolor=engineering,
+        filecolor=engineering,
+        citecolor=engineering,
+        allcolors=engineering
+    }
+    \renewcommand\familydefault{\sfdefault}
+
+% Package {fncychap}
+    % [Bjornstrup] Chapter Layout Style
+        % https://tex.stackexchange.com/a/13358
+        \makeatletter
+        \renewcommand*{\@makechapterhead}[1]{%
+          \vspace*{5\p@}%
+          {\parindent \z@ \raggedright \normalfont
+            \ifnum \c@secnumdepth >\m@ne
+              \if@mainmatter%%%%% Fix for frontmatter, mainmatter, and backmatter 040920
+                \DOCH
+              \fi
+            \fi
+            \interlinepenalty\@M
+            \if@mainmatter%%%%% Fix for frontmatter, mainmatter, and backmatter 060424
+              \DOTI{#1}%
+            \else%
+              \DOTIS{#1}%
+            \fi
+          }}
+        % For the case \chapter*:
+        \renewcommand*{\@makeschapterhead}[1]{%
+          \vspace*{5\p@}%
+          {\parindent \z@ \raggedright
+            \normalfont
+            \interlinepenalty\@M
+            \DOTIS{#1}
+            \vskip 20\p@
+          }}
+        \makeatother

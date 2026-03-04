@@ -1,0 +1,266 @@
+%% Chapter: Exemplos Latex 
+\chapter{Exemplos Latex CINF}
+    \begin{calloutWarning}{Warning}Isto é um texto!.\end{calloutWarning}
+    \begin{calloutNote}{Note}Isto é um texto!.\end{calloutNote}
+    \begin{calloutQuestion}{Question}Isto é um texto!.\end{calloutQuestion}
+    \begin{calloutFailure}{Failure}Isto é um texto!.\end{calloutFailure}
+    \begin{calloutSuccess}{Success}Isto é um texto!.\end{calloutSuccess}
+    \begin{calloutExample}{Example}Isto é um texto!.\end{calloutExample}
+    \begin{calloutBug}{Bug}Isto é um texto!.\end{calloutBug}
+    \begin{calloutQuote}{Quote}Isto é um texto!.\end{calloutQuote}
+    \begin{calloutInfo}{Info}Isto é um texto!.\end{calloutInfo}
+    \begin{calloutTODO}{TODO}Isto é um texto!.\end{calloutTODO}
+    \begin{calloutHINT}{HINT}Isto é um texto!.\end{calloutHINT}
+    \begin{calloutERROR}{ERROR}Isto é um texto!.\end{calloutERROR}
+
+    Texto com fundo: \\
+        \colorbox{LimeGreen}{Texto} \\
+        \colorbox{Lavender}{Texto} \\
+        \colorbox{Peach}{Texto} \\
+        \colorbox{Cyan}{Texto} \\
+        \colorbox{Red}{Texto} \\
+        \colorbox{OrangeRed}{Texto} \\
+        
+    Texto com fundo, alterando a moldura: \\
+        \fboxrule0.4pt % Pré definido
+        \fcolorbox{Green}{LimeGreen}{\textcolor{white}{1}}
+        \fcolorbox{BrickRed}{Red}{\textcolor{white}{2}}
+        \fcolorbox{NavyBlue}{Cyan}{\textcolor{white}{3}}
+        \fcolorbox{RoyalPurple}{Purple}{\textcolor{white}{4}} \\
+
+    Texto indentado: \\
+        \hspace*{10mm} $\triangleright$ \verb| Texto com triângulo| \\
+        \hspace*{10mm} \verb|Texto| \\
+        \hspace*{10mm} Texto \\
+
+    Preenchimento: \\
+        \vfill
+        \bigskip
+        \smallskip
+        \space
+
+    Itens compactos: \\
+    \begin{compactitem}
+        \item \textbf{item compacto:} 1
+        \item \textbf{item compacto:} 2
+    \end{compactitem} \\
+
+    \begin{compactenum}
+        \item \textbf{item compacto:} 1
+        \item \textbf{item compacto:} 2
+    \end{compactenum} \\
+
+    Imagem centrada: \\
+    \begin{center}
+        \includegraphics[scale=0.3]{TESTE/1366x768.png} \\
+    \end{center}
+
+    Imagem: \\
+    \includegraphics[width=10cm, valign=c]{TESTE/1366x768.png} \\
+
+    PDF: \\
+    \includegraphics{TESTE/diagramateste.pdf} \\
+
+    Alinhar texto à esquerda: \\
+    \begin{flushleft}
+        Texto. \\
+    \end{flushleft}
+
+    Tabela longtable estilo bookmark 2 colunas: \\
+    \begin{longtable}{@{}ll@{}}
+        \toprule
+        \textbf{Cabeçalho1} & \textbf{Cabeçalho2} \\* \midrule
+        \endfirsthead
+        %
+        \multicolumn{2}{c}%
+        {{\bfseries Continuação da tabela \thetable\ da página anterior}} \\
+        \endhead
+        %
+        \bottomrule
+        \endfoot
+        %
+        \endlastfoot
+        %
+        Texto: & {[}\checkmark{]} Texto. \\
+        Texto: & {[}\checkmark{]} Texto. [\hspace{8.8pt}] \\
+        Texto: & {[}\checkmark{]} Texto. \\* \bottomrule
+
+    \caption{Exemplo Tabela Estilo Bookmark}
+    \label{tab:refexamplelongtable2column}
+    \end{longtable}
+
+    Tabela longtable 2 colunas para tutoriais:\\
+    \begin{longtable}[c]{|p{5cm\hyphenpenalty=10000} p{13cm}|}
+        \hline
+        \textbf{Passo} & \textbf{Exemplo} \\ \hline
+        \endfirsthead
+        %
+        \multicolumn{2}{c}%
+        {{\bfseries Continuação da tabela \thetable\ da página anterior}} \\
+        \endhead
+        %
+        \begin{tabular}{@{}p{5cm}@{}}
+            Texto Multi linha. \\~\\
+            Texto Multi linha.
+        \end{tabular} & \includegraphics[width=13.21cm, valign=c]{TESTE/1366x768.png} \\
+        \hline
+        
+        Texto linha única. & \includegraphics[width=13.21cm, valign=c]{TESTE/1366x768.png} \\ 
+        \hline
+        
+        Texto linha única. & \includegraphics[width=13.21cm, valign=c]{TESTE/1366x768.png} \\ 
+        \hline
+
+    \caption{Exemplo de tabela para tutoriais}
+    \label{tab:refexampletabletutorial}
+    \end{longtable}
+
+
+    Tabela longtable 1 coluna para imagem no topo com texto por baixo: \\
+    \begin{longtable}[c]{m{18cm\hyphenpenalty=10000}}
+        \hline
+        \textbf{Cabeçalho} \\ \hline
+        \endfirsthead
+        %
+        \endhead
+        %
+    
+        % Image and one line text
+        \begin{center}
+            \includegraphics[width=3.4cm, valign=c]{TESTE/1366x768.png} \\
+        \end{center}
+        \begin{tabular}{@{}m{18cm}@{}}
+            \centering Texto. \\
+        \end{tabular} \\
+        \hline
+        
+        % Image and multiline text
+        \includegraphics[width=18cm, valign=c]{TESTE/1366x768.png} \\
+        \begin{tabular}{@{}m{18cm}@{}}
+            \hspace*{5mm}Texto. \\
+            \hspace*{10mm}\colorbox{LimeGreen}{Texto} \textbf{Texto} Texto. \\
+            \hspace*{10mm}\colorbox{LimeGreen}{Texto} \textbf{Texto} Texto. \\~\\ % Inserts, not a newline but a blank and newline.
+        \end{tabular} \\
+        \hline
+
+        % Image and multiline text with a table in the middle
+        \includegraphics[width=18cm, valign=c]{TESTE/1366x768.png} \\
+        \begin{tabular}{@{}m{18cm}@{}}
+            \hspace*{5mm}Texto. \\
+            \hspace*{10mm}\colorbox{LimeGreen}{Texto} \textbf{Texto} Texto. \\
+            \hspace*{10mm}\colorbox{Lavender}{Texto} \textbf{Texto} Texto.  \\
+            \hspace*{10mm}\colorbox{Peach}{Texto} \textbf{Texto} Texto. \\~\\ % Inserts, not a newline but a blank and newline.
+            
+            \hspace*{5mm}Texto.  \\
+            \hspace*{10mm}\colorbox{LimeGreen}{Texto}. \\
+            \hspace*{10mm}\colorbox{Lavender}{Texto}. \\
+            \hspace*{10mm}\colorbox{LimeGreen}{Texto}. \\
+            \hspace*{10mm}\colorbox{Peach}{Texto}: texto. \\
+
+            \begin{tabular}{l l l l l}
+                \hspace*{15mm} \textit{Texto} & \textit{Texto} & \textit{Texto} & \textit{Texto} & \textit{Texto} \\
+                \hspace*{15mm} \textit{Texto} & \textit{Texto} & \textit{Texto} & \textit{Texto} & \textit{Texto} \\
+            \end{tabular} \\
+
+            \hspace*{10mm}\colorbox{LimeGreen}{Texto} texto. \\
+            \hspace*{10mm}\colorbox{LimeGreen}{Texto} texto. \\~\\
+            \hline
+        \end{tabular} 
+    \label{tab:refexemplotabela1coluna}
+    \end{longtable}
+
+    Tabela Changelog: \\
+        \begin{flushleft}
+            \begin{center}
+                \begin{longtable}[l]{|l|l|p{11.6cm}|}
+                    \hline
+                    \textbf{Data} & \textbf{Versão (AAAA.MM.DD-HHMM)} & \textbf{Alteração} \\ \hline
+                    \endfirsthead
+                    %
+                    \endhead
+                    %          &                  &                            \\
+                    2025-07-14 & v2025.07.14-1343 & Criação do documento.      \\
+                    2025-07-25 & v2025.07.25-1617 & Documento finalizado.      \\
+                    2025-07-29 & v2025.07.29-1617 & Aspeto visual composto.    \\
+                    2025-11-01 & v2025.11.03-0949 & Atualização de informação. \\
+                    \hline
+                    
+                    \caption{Registo de Alterações Documentais}
+                    \label{tab:doc_changelog_doc}
+                \end{longtable}
+            \end{center}
+        \end{flushleft}
+
+    Tabela para listas telefónicas: \\
+        \rowcolors{1}{white}{lightgray} % Alterna cores das linhas
+        \begin{longtable}[c]{| p{90px} | >{\centering\arraybackslash}p{31px} | >{\centering\arraybackslash}p{35px} | p{140px} | p{152px} | p{42px} |}
+            \rowcolor{white} \multicolumn{6}{c}{\medskip\Huge\textcolor{Blue}{\textbf{Conselho Diretivo}}} \\
+            \endfirsthead
+            \bottomrule
+            \rowcolor{ProcessBlue} \textbf{Nome} & \textbf{Extensão} & \textbf{Telefone} & \textbf{Email} & \textbf{Funções} & \textbf{Local}  \\ \hline
+            \endhead
+            \endfoot
+            \endlastfoot
+            \hline
+            \rowcolor{ProcessBlue} \textbf{Nome} & \textbf{Extensão} & \textbf{Telefone} & \textbf{Email} & \textbf{Funções} & \textbf{Local}  \\ \hline
+            Nome & Extensão & Telefone & Email & Função & Local \\
+            Nome & Extensão & Telefone & Email & Função & Local \\
+            \hline
+        \end{longtable}
+
+    Diretoria em árvore: \\
+        \begin{forest}
+            for tree={
+                font=\ttfamily,
+                grow'=0,
+                child anchor=west,
+                parent anchor=south,
+                anchor=west,
+                calign=first,
+                inner xsep=7pt,
+                edge path={
+                    \noexpand\path [draw, \forestoption{edge}]
+                    (!u.south west) +(7.5pt,0) |- (.child anchor) pic {folder} \forestoption{edge label};
+                },
+                before typesetting nodes={
+                    if n=1
+                        {insert before={[,phantom]}}
+                        {}
+                },
+                fit=band,
+                before computing xy={l=15pt},
+            }
+            [/
+                [home/
+                    [shiny/
+                        [nginxproxymanager/
+                            [data/
+                            ]
+                            [letsencrypt/
+                            ]
+                        ]
+                        [shinydashlab/
+                            [app/
+                            ]
+                            [logs/
+                            ]
+                        ]
+                        [shinydocument/
+                            [app/
+                            ]
+                            [logs/
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        \end{forest}
+    
+    Inserção de código: \\
+        \begin{lstlisting}[style=terminal-shell-example,caption=\colorbox{LimeGreen}{\textcolor{Black}{Terminal}} Comandos genéricos para criar diretorias]
+            # Contentor app Shiny
+            $ sudo mkdir -p /home/shiny/ALTERAR_NOME_DA_APP/app/
+            $ sudo mkdir -p /home/shiny/ALTERAR_NOME_DA_APP/logs/
+        \end{lstlisting}
+
+    \label{REFExemploLatex}
